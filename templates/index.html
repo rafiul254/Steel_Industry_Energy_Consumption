@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Steel Industry Energy Dashboard</h1>
+  <p>Explore real energy-consumption data from a steel plant in South Korea and get a real-time
+     <strong>Usage (kWh)</strong> prediction from a trained machine-learning pipeline.</p>
+  <p>
+    <a class="btn" href="{{ url_for('dashboard') }}">View dashboard</a>
+    <a class="btn btn-alt" href="{{ url_for('predict') }}">Predict energy usage</a>
+  </p>
+</section>
+
+<section class="cards">
+  <div class="card"><h3>35,040</h3><p>15-minute readings from one year (2018)</p></div>
+  <div class="card"><h3>{{ meta.get('model_name', 'ML model') }}</h3><p>best baseline model (5-fold CV RMSE)</p></div>
+  <div class="card"><h3>PCA</h3><p>3-component and 95%-variance versions compared against the baseline</p></div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ol>
+    <li>Time features (hour, day, month, weekday/weekend) and a power-factor ratio are engineered from the raw data.</li>
+    <li>Four regressors are compared; the best one is re-trained on PCA-reduced features to measure the accuracy trade-off.</li>
+    <li>The full pipeline (encoding, scaling, model) is saved with <code>joblib</code> and served by this Flask app.</li>
+  </ol>
+</section>
+{% endblock %}

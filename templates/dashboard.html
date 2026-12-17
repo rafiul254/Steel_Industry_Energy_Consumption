@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Steel Energy{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+{% if rows %}
+<h2>Model comparison</h2>
+<table class="table">
+  <thead><tr><th>Version</th><th>Input features</th><th>Test RMSE</th><th>Test R²</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r.label }}</td><td>{{ r.inputs }}</td><td>{{ '%.3f'|format(r.rmse) }}</td>
+        <td>{{ '%.4f'|format(r.r2) }}</td><td>{% if r.shipped %}<span class="tag">deployed</span>{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>Data insights</h2>
+{% if eda %}
+<div class="grid">
+  {% for p in eda %}
+  <figure class="plot">
+    <img src="{{ url_for('static', filename=p.file) }}" alt="{{ p.title }}">
+    <figcaption><strong>{{ p.title }}</strong><br>{{ p.caption }}</figcaption>
+  </figure>
+  {% endfor %}
+</div>
+{% else %}
+<p class="notice">No plots found yet. Run <code>notebooks/pca.ipynb</code> to generate them.</p>
+{% endif %}
+
+{% if pca_plots %}
+<h2>PCA insights</h2>
+<div class="grid">
+  {% for p in pca_plots %}
+  <figure class="plot">
+    <img src="{{ url_for('static', filename=p.file) }}" alt="{{ p.title }}">
+    <figcaption><strong>{{ p.title }}</strong><br>{{ p.caption }}</figcaption>
+  </figure>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

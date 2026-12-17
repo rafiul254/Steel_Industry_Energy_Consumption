@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Prediction · Steel Energy{% endblock %}
+{% block content %}
+<h1>Energy consumption prediction</h1>
+<p>Enter the plant readings below. Model in use: <strong>{{ model_label }}</strong> ({{ n_features }} input features).</p>
+
+{% if load_error and not errors %}<div class="alert error">{{ load_error }}</div>{% endif %}
+{% if errors %}<div class="alert error"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+{% if warnings %}<div class="alert warn"><ul>{% for w in warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>{% endif %}
+
+{% if prediction is defined %}
+<div class="result">
+  Predicted energy consumption: <span id="prediction">{{ prediction }}</span> kWh
+  <small>per 15-minute interval</small>
+</div>
+{% endif %}
+
+<form method="post" action="{{ url_for('predict') }}" class="form" id="predict-form">
+  {% for name, label, kind in fields %}
+  <label>{{ label }}
+    <input type="number" step="{{ '1' if kind == 'int' else 'any' }}" name="{{ name }}" id="{{ name }}"
+           value="{{ values[name] }}" required>
+    {% if hints[name] %}<span class="hint">{{ hints[name] }}</span>{% endif %}
+  </label>
+  {% endfor %}
+
+  <label>Day of week
+    <select name="Day_of_week" id="Day_of_week">
+      {% for d in days %}<option value="{{ d }}" {{ 'selected' if values['Day_of_week'] == d }}>{{ d }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Load type
+    <select name="Load_Type" id="Load_Type">
+      {% for t in load_types %}<option value="{{ t }}" {{ 'selected' if values['Load_Type'] == t }}>{{ t.replace('_', ' ') }}</option>{% endfor %}
+    </select>
+  </label>
+
+  <label>Power factor ratio (leading ÷ lagging, auto-calculated)
+    <input type="text" id="Power_Factor_Ratio" readonly value="{{ derived.Power_Factor_Ratio if derived is defined else '' }}">
+  </label>
+  <label>Is weekday (1 = weekday, 0 = weekend, auto-calculated)
+    <input type="text" id="Is_Weekday" readonly value="{{ derived.Is_Weekday if derived is defined else '' }}">
+  </label>
+
+  <button type="submit" class="btn">Predict</button>
+</form>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+  function refreshDerived() {
+    const lead = parseFloat($("Leading_PF").value), lag = parseFloat($("Lagging_PF").value);
+    $("Power_Factor_Ratio").value = (isNaN(lead) || isNaN(lag)) ? "" : (lead / Math.max(lag, 1)).toFixed(4);
+    $("Is_Weekday").value = WEEKDAYS.includes($("Day_of_week").value) ? 1 : 0;
+  }
+  ["Leading_PF", "Lagging_PF", "Day_of_week"].forEach(id => $(id).addEventListener("input", refreshDerived));
+  $("Hour").addEventListener("input", () => {            // keep NSM consistent with the hour
+    const h = parseInt($("Hour").value);
+    if (!isNaN(h) && h >= 0 && h <= 23) $("NSM").value = h * 3600;
+  });
+  refreshDerived();
+</script>
+{% endblock %}
