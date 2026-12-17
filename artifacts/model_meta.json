@@ -1,0 +1,67 @@
+{
+  "shipped": "baseline",
+  "shipped_label": "Original baseline (Random Forest)",
+  "model_name": "Random Forest",
+  "features": [
+    "Lagging_Reactive_kVarh",
+    "Leading_Reactive_kVarh",
+    "Lagging_PF",
+    "Leading_PF",
+    "NSM",
+    "Power_Factor_Ratio",
+    "Hour",
+    "Month",
+    "Is_Weekday",
+    "Day_of_week",
+    "Load_Type"
+  ],
+  "defaults": {
+    "Lagging_Reactive_kVarh": 5.0,
+    "Leading_Reactive_kVarh": 0.0,
+    "Lagging_PF": 87.96,
+    "Leading_PF": 100.0,
+    "NSM": 42750.0,
+    "Hour": 12,
+    "Month": 7
+  },
+  "ranges": {
+    "Lagging_Reactive_kVarh": [
+      0.0,
+      96.91
+    ],
+    "Leading_Reactive_kVarh": [
+      0.0,
+      27.76
+    ],
+    "Lagging_PF": [
+      0.0,
+      100.0
+    ],
+    "Leading_PF": [
+      0.0,
+      100.0
+    ],
+    "NSM": [
+      0.0,
+      85500.0
+    ],
+    "Power_Factor_Ratio": [
+      0.0,
+      2.707092582566324
+    ],
+    "Hour": [
+      0.0,
+      23.0
+    ],
+    "Month": [
+      1.0,
+      12.0
+    ],
+    "Is_Weekday": [
+      0.0,
+      1.0
+    ]
+  },
+  "sklearn_version": "1.9.1",
+  "trained_rows": 35040
+}
