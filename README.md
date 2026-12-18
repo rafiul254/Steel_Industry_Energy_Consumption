@@ -4,9 +4,13 @@
 ![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikit-learn&logoColor=white)
 ![R²](https://img.shields.io/badge/Test%20R%C2%B2-0.9995-2ea44f)
-![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+![Live](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?logo=render&logoColor=white)
 
 **🌐 Live demo:** `https://YOUR-APP-URL` &nbsp;|&nbsp; **📓 Notebook:** [`notebooks/pca.ipynb`](notebooks/pca.ipynb) &nbsp;|&nbsp; **📑 Reports:** [`reports/`](reports/)
+
+<!-- Add a screenshot of the running dashboard at docs/dashboard.png, then uncomment the next line:
+![Dashboard](docs/dashboard.png)
+-->
 
 ## The problem
 
@@ -38,7 +42,6 @@ All figures are on a held-out 20 % test set (`random_state=42`). Cross-validatio
 | **Original features (shipped)** | 19 | **0.776** | **0.9995** |
 | PCA, 95 % variance | 11 | 4.721 | 0.9804 |
 | PCA, 3 components | 3 | 8.581 | 0.9352 |
-
 
 ![Dashboard](docs/Dashboard1.png)
 ![Dashboard](docs/Dashboard2.png)
@@ -80,7 +83,7 @@ raw CSV ─► time features (hour, day, month, weekday flag) + Power Factor Rat
 - **Reproducible:** fixed random seeds, library versions pinned automatically by the notebook, and reports generated from the real results (no hand-typed numbers).
 
 ## Tech stack
-Python · pandas · NumPy · scikit-learn · Matplotlib · Seaborn · Flask · Gunicorn · joblib · Docker · Hugging Face Spaces
+Python · pandas · NumPy · scikit-learn · Matplotlib · Seaborn · Flask · Gunicorn · joblib · Render
 
 ## Repository structure
 ```
@@ -92,9 +95,9 @@ Python · pandas · NumPy · scikit-learn · Matplotlib · Seaborn · Flask · G
 ├── artifacts/              Metrics and model metadata read by the app
 ├── reports/                Dimensionality reduction report and final report
 ├── data/                   Steel_industry_data.csv (UCI)
-├── scripts/                Data download, notebook runner, live-deployment tester, HF Space packager
+├── scripts/                Data download, notebook runner, live-deployment tester
 ├── tests/smoke_test.py     End-to-end check of all routes and input validation
-├── Dockerfile              Container for Hugging Face Spaces / any Docker host
+├── render.yaml             Render deployment blueprint
 └── requirements.txt        Pinned dependencies
 ```
 
@@ -117,13 +120,18 @@ pip install -r requirements-dev.txt
 python scripts/run_notebook.py
 ```
 
-## Deploy on Hugging Face Spaces (Docker, free tier)
-```bash
-pip install -U huggingface_hub && hf auth login
-python scripts/prepare_hf_space.py
-hf upload YOUR_USERNAME/YOUR_SPACE_NAME hf_space . --repo-type space
-```
-Verify the live app with three different inputs: `python scripts/test_live.py <live-url>` (results are saved in [`reports/final_report.md`](reports/final_report.md)).
+## Deployment (Render, free tier)
+The app runs as a Render web service (`render.yaml` is included).
+1. Render → **New → Web Service** → connect this GitHub repository.
+2. Runtime **Python 3**, Instance type **Free**, Build command `pip install -r requirements.txt`,
+   Start command `gunicorn app:app --workers 1 --threads 2 --timeout 120`, and the environment variable `PYTHON_VERSION=3.12.8`.
+3. After the first deploy, verify the live app with three different inputs:
+   ```bash
+   python scripts/test_live.py https://YOUR-APP-URL
+   ```
+   Results are saved in [`reports/final_report.md`](reports/final_report.md).
+
+> The free instance sleeps after 15 minutes without traffic, so the first request after a pause can take about a minute.
 
 ## Documentation
 - [`reports/dimensionality_reduction_report.md`](reports/dimensionality_reduction_report.md): PCA analysis, loadings and the accuracy-vs-compression answer

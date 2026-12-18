@@ -1,8 +1,0 @@
-.git
-__pycache__
-*.pyc
-.venv
-data
-notebooks
-tests
-LINKEDIN_POST.md
