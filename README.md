@@ -6,11 +6,8 @@
 ![R²](https://img.shields.io/badge/Test%20R%C2%B2-0.9995-2ea44f)
 ![Live](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?logo=render&logoColor=white)
 
-**🌐 Live demo:** `https://YOUR-APP-URL` &nbsp;|&nbsp; **📓 Notebook:** [`notebooks/pca.ipynb`](notebooks/pca.ipynb) &nbsp;|&nbsp; **📑 Reports:** [`reports/`](reports/)
+**🌐 Live demo:** (https://steel-industry-energy-consumption-cxhj.onrender.com/) &nbsp;|&nbsp; **📓 Notebook:** [`notebooks/pca.ipynb`](notebooks/pca.ipynb) &nbsp;|&nbsp; **📑 Reports:** [`reports/`](reports/)
 
-<!-- Add a screenshot of the running dashboard at docs/dashboard.png, then uncomment the next line:
-![Dashboard](docs/dashboard.png)
--->
 
 ## The problem
 
